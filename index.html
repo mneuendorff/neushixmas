@@ -36,7 +36,6 @@
     </script>
 
     <style>
-        /* Custom festive background & subtle pattern */
         body {
             background-color: #143326;
             background-image: 
@@ -47,7 +46,6 @@
             overflow-x: hidden;
         }
 
-        /* Falling Snowflakes Animation */
         .snowflake {
             position: fixed;
             top: -20px;
@@ -60,23 +58,12 @@
         }
 
         @keyframes fall {
-            0% {
-                transform: translateY(-10vh) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.7;
-            }
-            90% {
-                opacity: 0.5;
-            }
-            100% {
-                transform: translateY(108vh) translateX(30px) rotate(360deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(108vh) translateX(30px) rotate(360deg); opacity: 0; }
         }
 
-        /* Swipe Card Mechanics */
         .card-stack {
             position: relative;
             width: 100%;
@@ -97,55 +84,32 @@
             will-change: transform;
         }
 
-        .swipe-card:active {
-            cursor: grabbing;
-        }
+        .swipe-card:active { cursor: grabbing; }
+        .swipe-card.dragging { transition: none !important; }
 
-        .swipe-card.dragging {
-            transition: none !important;
-        }
-
-        /* Stamp Overlays */
         .stamp-ja, .stamp-nein {
             opacity: 0;
             transition: opacity 0.1s ease;
             pointer-events: none;
         }
 
-        /* Gold shimmer divider */
         .gold-divider {
             height: 2px;
             background: linear-gradient(90deg, transparent, #D4AF37, transparent);
         }
 
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0C2017;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 9999px;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0C2017; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 9999px; }
 
-        /* Sortable header indicator */
-        .sort-btn:hover {
-            color: #F0D57A;
-        }
+        .sort-btn:hover { color: #F0D57A; }
     </style>
 </head>
 <body class="text-parchment font-sans antialiased selection:bg-gold selection:text-evergreen-dark">
 
-    <!-- Falling Snow Container -->
     <div id="snow-container" aria-hidden="true"></div>
-
-    <!-- Custom Toast / Notification Container (replaces alert()) -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-    <!-- Main App Shell -->
     <div class="relative z-10 min-h-screen flex flex-col">
 
         <!-- Festive Top Navigation Bar -->
@@ -176,15 +140,11 @@
             </div>
         </header>
 
-        <!-- Dynamic Main Content Area -->
         <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center justify-center">
 
-            <!-- ==========================================
-                 VIEW 1: FAMILY ENTRY / PIN GATE SCREEN
-                 ========================================== -->
+            <!-- VIEW 1: FAMILY ENTRY / PIN GATE SCREEN -->
             <section id="view-entry" class="w-full max-w-md mx-auto">
                 <div class="bg-parchment text-evergreen-dark rounded-3xl shadow-2xl border-2 border-gold/60 overflow-hidden">
-                    <!-- Top Festive Banner -->
                     <div class="bg-gradient-to-br from-cranberry via-cranberry to-evergreen-dark px-6 py-6 text-center text-parchment relative">
                         <div class="text-4xl mb-2 tracking-widest">🎄 🍣 🥨</div>
                         <h1 class="font-serif font-bold text-2xl sm:text-3xl text-gold-light">
@@ -195,10 +155,9 @@
                         </p>
                     </div>
 
-                    <!-- Entry Form -->
                     <form id="entry-form" class="p-6 sm:p-7 space-y-5" novalidate>
                         <div class="text-center text-sm text-evergreen/80 leading-relaxed">
-                            Willkommen! Enter your name and the family PIN to swipe through Nori Sushi rolls for Christmas dinner.
+                            Willkommen! Enter your name, the family PIN, and choose a menu category to start swiping.
                         </div>
 
                         <div>
@@ -221,12 +180,28 @@
                                     <span id="pin-eye">👁️</span>
                                 </button>
                             </div>
+                        </div>
+
+                        <div>
+                            <label for="entry-category" class="block text-xs font-bold uppercase tracking-wider text-evergreen mb-1.5">
+                                Menu Category
+                            </label>
+                            <select id="entry-category"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border-2 border-evergreen/20 text-evergreen-dark font-medium focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20 transition text-base">
+                                <option value="All">Everything (Full Menu - 31 items)</option>
+                                <option value="Appetizers & Soups">Appetizers & Soups</option>
+                                <option value="Special Rolls">Special Rolls</option>
+                                <option value="Classic Rolls">Classic Rolls & Hand Rolls</option>
+                                <option value="Sushi & Sashimi">Sushi & Sashimi</option>
+                                <option value="Kitchen Entrees">Kitchen Entrees & Noodles</option>
+                                <option value="Desserts & Drinks">Desserts & Drinks</option>
+                            </select>
                             <p id="entry-error" class="hidden mt-2 text-xs font-semibold text-cranberry bg-cranberry/10 px-3 py-2 rounded-lg border border-cranberry/25"></p>
                         </div>
 
                         <button type="submit"
                                 class="w-full py-3.5 rounded-xl bg-evergreen hover:bg-evergreen-light text-gold font-bold text-base tracking-wide shadow-lg hover:shadow-xl active:scale-[0.99] transition flex items-center justify-center gap-2 border border-gold/40">
-                            <span>Start Swiping Rolls</span>
+                            <span>Start Swiping Menu</span>
                             <span>🍣</span>
                         </button>
 
@@ -249,18 +224,16 @@
                 </p>
             </section>
 
-            <!-- ==========================================
-                 VIEW 2: TINDER-STYLE SWIPE DECK
-                 ========================================== -->
+            <!-- VIEW 2: TINDER-STYLE SWIPE DECK -->
             <section id="view-swipe" class="hidden w-full max-w-md mx-auto flex flex-col items-center">
-                <!-- Greeting & Progress Bar -->
-                <div class="w-full flex items-center justify-between mb-3 px-1">
+                <!-- Greeting & Review Button -->
+                <div class="w-full flex items-center justify-between mb-2 px-1">
                     <div>
                         <div class="text-xs text-gold font-semibold uppercase tracking-wider">
                             Willkommen, <span id="swipe-user-name" class="text-parchment">Guest</span>!
                         </div>
                         <div id="swipe-progress-text" class="text-sm font-bold text-parchment">
-                            Roll 1 of 18
+                            Item 1 of 31
                         </div>
                     </div>
                     <button onclick="goToReview()"
@@ -270,1037 +243,42 @@
                     </button>
                 </div>
 
+                <!-- Switch Category Dropdown inside Swipe Screen -->
+                <div class="w-full mb-3">
+                    <select id="swipe-category-switch" onchange="switchCategory(this.value)"
+                            class="w-full px-3 py-2 rounded-xl bg-evergreen-dark/90 border border-gold/40 text-gold-light text-xs font-semibold focus:outline-none focus:border-gold">
+                        <option value="All">📂 Viewing: Everything (Full Menu)</option>
+                        <option value="Appetizers & Soups">🥟 Viewing: Appetizers & Soups</option>
+                        <option value="Special Rolls">🔥 Viewing: Special Rolls</option>
+                        <option value="Classic Rolls">🍣 Viewing: Classic Rolls & Hand Rolls</option>
+                        <option value="Sushi & Sashimi">🐟 Viewing: Sushi & Sashimi</option>
+                        <option value="Kitchen Entrees">🍜 Viewing: Kitchen Entrees & Noodles</option>
+                        <option value="Desserts & Drinks">🍡 Viewing: Desserts & Drinks</option>
+                    </select>
+                </div>
+
                 <!-- Thin Progress Track -->
                 <div class="w-full h-1.5 bg-evergreen-dark rounded-full overflow-hidden mb-5 border border-gold/20">
                     <div id="swipe-progress-bar" class="h-full bg-gradient-to-r from-cranberry via-gold to-gold-light transition-all duration-300" style="width: 5%"></div>
                 </div>
 
                 <!-- Card Stack Container -->
-                <div id="card-stack" class="card-stack mb-6">
-                    <!-- Swipe cards are rendered dynamically here -->
-                </div>
+                <div id="card-stack" class="card-stack mb-6"></div>
 
                 <!-- Accessible Swipe Action Buttons -->
                 <div class="w-full flex items-center justify-center gap-5 sm:gap-7">
-                    <!-- NEIN / Swipe Left -->
-                    <button id="btn-swipe-left" onclick="triggerSwipe('left')" aria-label="Pass on this roll"
+                    <button id="btn-swipe-left" onclick="triggerSwipe('left')" aria-label="Pass on this item"
                             class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-parchment text-cranberry border-2 border-cranberry/40 shadow-xl hover:scale-105 active:scale-95 transition flex flex-col items-center justify-center group">
                         <span class="text-2xl font-extrabold leading-none group-hover:scale-110 transition">✖</span>
                         <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5">Nein</span>
                     </button>
 
-                    <!-- Undo Last Swipe -->
                     <button id="btn-undo" onclick="undoLastSwipe()" aria-label="Undo last swipe"
                             class="w-12 h-12 rounded-full bg-evergreen-light text-gold border border-gold/40 shadow-lg hover:bg-evergreen-dark hover:scale-105 active:scale-95 transition flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                             title="Undo">
                         <span class="text-lg">↩</span>
                     </button>
 
-                    <!-- JA / Swipe Right -->
-                    <button id="btn-swipe-right" onclick="triggerSwipe('right')" aria-label="Request this roll"
+                    <button id="btn-swipe-right" onclick="triggerSwipe('right')" aria-label="Request this item"
                             class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-cranberry text-parchment border-2 border-gold shadow-xl hover:bg-cranberry-light hover:scale-105 active:scale-95 transition flex flex-col items-center justify-center group">
-                        <span class="text-2xl leading-none group-hover:scale-110 transition">❤️</span>
-                        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5">Ja!</span>
-                    </button>
-                </div>
-
-                <p class="text-xs text-parchment/60 mt-4 text-center">
-                    Drag card right for <strong class="text-gold">JA!</strong> or left for <strong class="text-parchment">NEIN</strong> &bull;
-                    <button onclick="goToReview()" class="underline text-gold hover:text-gold-light">Skip to Review</button>
-                </p>
-            </section>
-
-            <!-- ==========================================
-                 VIEW 3: REVIEW & SUBMIT SCREEN
-                 ========================================== -->
-            <section id="view-review" class="hidden w-full max-w-xl mx-auto">
-                <div class="bg-parchment text-evergreen-dark rounded-3xl shadow-2xl border-2 border-gold/60 overflow-hidden">
-                    <div class="bg-evergreen-dark px-6 py-5 flex items-center justify-between text-parchment border-b border-gold/30">
-                        <div>
-                            <h2 class="font-serif font-bold text-2xl text-gold">Your Sushi Wish List</h2>
-                            <p class="text-xs text-parchment/75 mt-0.5">
-                                Ordering as <strong id="review-user-name" class="text-gold-light">Guest</strong>
-                            </p>
-                        </div>
-                        <button onclick="navigateTo('swipe')"
-                                class="px-3 py-1.5 rounded-full bg-evergreen-light hover:bg-evergreen text-xs font-semibold border border-gold/30 transition">
-                            &larr; Back to Deck
-                        </button>
-                    </div>
-
-                    <div class="p-5 sm:p-6">
-                        <!-- List of Selected Rolls -->
-                        <div id="review-list" class="space-y-3 mb-5"></div>
-
-                        <!-- Empty State -->
-                        <div id="review-empty" class="hidden text-center py-8">
-                            <div class="text-4xl mb-2">😢🍣</div>
-                            <p class="font-serif font-bold text-lg text-evergreen">Keine Rolls selected yet!</p>
-                            <p class="text-sm text-evergreen/70 mt-1 mb-4">Go back and swipe right on your favorite rolls.</p>
-                            <button onclick="navigateTo('swipe')"
-                                    class="px-5 py-2.5 rounded-xl bg-cranberry text-parchment font-bold text-sm hover:bg-cranberry-light transition">
-                                Back to Swiping
-                            </button>
-                        </div>
-
-                        <!-- Order Notes & Submit -->
-                        <div id="review-actions" class="space-y-4 pt-3 border-t border-evergreen/15">
-                            <div>
-                                <label for="order-note" class="block text-xs font-bold uppercase tracking-wider text-evergreen mb-1.5">
-                                    Optional Note / Wünsche (e.g., extra ginger, no spicy mayo, gluten-free soy sauce)
-                                </label>
-                                <textarea id="order-note" rows="2" placeholder="Add any special requests..."
-                                          class="w-full px-4 py-2.5 rounded-xl bg-white border border-evergreen/25 text-sm focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"></textarea>
-                            </div>
-
-                            <div class="flex items-center justify-between text-sm font-bold bg-parchment-dark px-4 py-3 rounded-xl border border-evergreen/10">
-                                <span>Total Rolls Requested</span>
-                                <span id="review-total-qty" class="text-cranberry text-lg">0</span>
-                            </div>
-
-                            <button id="btn-submit-order" onclick="submitOrder()"
-                                    class="w-full py-3.5 rounded-xl bg-cranberry hover:bg-cranberry-light text-parchment font-bold text-base shadow-lg border border-gold/50 transition flex items-center justify-center gap-2">
-                                <span>Submit My Sushi Request</span>
-                                <span>🎁</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 VIEW 4: CONFIRMATION SCREEN
-                 ========================================== -->
-            <section id="view-confirm" class="hidden w-full max-w-md mx-auto">
-                <div class="bg-parchment text-evergreen-dark rounded-3xl shadow-2xl border-2 border-gold/70 overflow-hidden text-center p-7 sm:p-8">
-                    <div class="text-5xl mb-3">🎄⭐🍣</div>
-                    <h2 class="font-serif font-bold text-3xl text-cranberry">Danke schön!</h2>
-                    <p class="text-sm text-evergreen/80 mt-2 leading-relaxed">
-                        Your Christmas sushi request has been saved, <strong id="confirm-user-name">Friend</strong>!
-                        Frohe Weihnachten!
-                    </p>
-
-                    <div id="confirm-summary" class="my-5 bg-parchment-dark rounded-2xl p-4 text-left text-sm space-y-1.5 border border-evergreen/10"></div>
-
-                    <div class="space-y-2.5">
-                        <button onclick="startAnotherPerson()"
-                                class="w-full py-3 rounded-xl bg-evergreen hover:bg-evergreen-light text-gold font-bold text-sm border border-gold/40 transition">
-                            + Add Another Family Member's Order
-                        </button>
-                        <button onclick="openAdminGate()"
-                                class="w-full py-3 rounded-xl bg-white hover:bg-parchment-dark text-evergreen font-semibold text-sm border border-evergreen/20 transition">
-                            👑 View Family Admin Sheet
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 VIEW 5: HOST / ADMIN SORTABLE SHEET
-                 ========================================== -->
-            <section id="view-admin" class="hidden w-full">
-                <!-- Admin Header Card -->
-                <div class="bg-parchment text-evergreen-dark rounded-3xl shadow-2xl border-2 border-gold/60 overflow-hidden">
-                    <div class="bg-gradient-to-r from-evergreen-dark via-evergreen to-cranberry px-6 py-5 text-parchment flex flex-wrap items-center justify-between gap-4 border-b border-gold/40">
-                        <div>
-                            <div class="text-xs text-gold font-bold uppercase tracking-widest">Host / Admin Control Sheet</div>
-                            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-parchment mt-0.5">
-                                Family Weihnachts-Sushi Orders
-                            </h2>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="loadDemoData()"
-                                    class="px-3 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold-light border border-gold/40 text-xs font-bold transition">
-                                ✨ Load Sample Orders
-                            </button>
-                            <button onclick="exportToCSV()"
-                                    class="px-3 py-2 rounded-xl bg-gold hover:bg-gold-light text-evergreen-dark text-xs font-bold shadow transition flex items-center gap-1.5">
-                                <span>📥</span> Export CSV
-                            </button>
-                            <button onclick="confirmClearAll()"
-                                    class="px-3 py-2 rounded-xl bg-cranberry hover:bg-cranberry-light text-parchment border border-parchment/20 text-xs font-bold transition">
-                                🗑 Clear All
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- KPI Strip & Mode Switcher -->
-                    <div class="p-4 sm:p-6 bg-parchment-dark/60 border-b border-evergreen/10 flex flex-wrap items-center justify-between gap-4">
-                        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
-                            <div>
-                                <div class="text-[11px] uppercase font-bold text-evergreen/60">People</div>
-                                <div id="stat-people" class="font-serif font-bold text-2xl text-evergreen">0</div>
-                            </div>
-                            <div class="w-px h-8 bg-evergreen/15"></div>
-                            <div>
-                                <div class="text-[11px] uppercase font-bold text-evergreen/60">Total Rolls</div>
-                                <div id="stat-rolls" class="font-serif font-bold text-2xl text-cranberry">0</div>
-                            </div>
-                            <div class="w-px h-8 bg-evergreen/15"></div>
-                            <div>
-                                <div class="text-[11px] uppercase font-bold text-evergreen/60">Unique Types</div>
-                                <div id="stat-unique" class="font-serif font-bold text-2xl text-evergreen">0</div>
-                            </div>
-                        </div>
-
-                        <!-- Toggle Tabs -->
-                        <div class="flex items-center bg-evergreen/10 p-1 rounded-xl">
-                            <button id="tab-detailed" onclick="setAdminTab('detailed')"
-                                    class="px-4 py-2 rounded-lg text-xs font-bold transition bg-evergreen text-gold shadow">
-                                By Request (Sortable)
-                            </button>
-                            <button id="tab-summary" onclick="setAdminTab('summary')"
-                                    class="px-4 py-2 rounded-lg text-xs font-bold transition text-evergreen hover:bg-white/60">
-                                Summary by Roll (Totals)
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Search / Filter Bar -->
-                    <div class="px-4 sm:px-6 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
-                        <div class="relative flex-1 min-w-[220px] max-w-md">
-                            <input id="admin-search" type="text" oninput="renderAdminSheet()"
-                                   placeholder="Filter by person, roll, category, or note..."
-                                   class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-evergreen/20 text-sm focus:outline-none focus:border-cranberry">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-evergreen/40 text-sm">🔍</span>
-                        </div>
-                        <button onclick="navigateTo('entry')" class="text-xs font-semibold text-cranberry hover:underline">
-                            + Add New Order
-                        </button>
-                    </div>
-
-                    <!-- Detailed Table View -->
-                    <div id="admin-detailed-view" class="p-4 sm:p-6 pt-2 overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[680px]">
-                            <thead>
-                                <tr class="border-b-2 border-evergreen/20 text-xs uppercase tracking-wider text-evergreen/70 bg-evergreen-dark/5">
-                                    <th class="py-3 px-3">
-                                        <button onclick="sortAdminBy('person')" class="sort-btn font-bold flex items-center gap-1 hover:text-cranberry">
-                                            Person <span id="sort-icon-person">↕</span>
-                                        </button>
-                                    </th>
-                                    <th class="py-3 px-3">
-                                        <button onclick="sortAdminBy('rollName')" class="sort-btn font-bold flex items-center gap-1 hover:text-cranberry">
-                                            Roll <span id="sort-icon-rollName">↕</span>
-                                        </button>
-                                    </th>
-                                    <th class="py-3 px-3">
-                                        <button onclick="sortAdminBy('category')" class="sort-btn font-bold flex items-center gap-1 hover:text-cranberry">
-                                            Category <span id="sort-icon-category">↕</span>
-                                        </button>
-                                    </th>
-                                    <th class="py-3 px-3 text-center">
-                                        <button onclick="sortAdminBy('qty')" class="sort-btn font-bold inline-flex items-center gap-1 hover:text-cranberry">
-                                            Qty <span id="sort-icon-qty">↕</span>
-                                        </button>
-                                    </th>
-                                    <th class="py-3 px-3">Notes</th>
-                                    <th class="py-3 px-3 text-right">
-                                        <button onclick="sortAdminBy('timestamp')" class="sort-btn font-bold inline-flex items-center gap-1 hover:text-cranberry">
-                                            Submitted <span id="sort-icon-timestamp">↓</span>
-                                        </button>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-detailed-body" class="divide-y divide-evergreen/10 text-sm"></tbody>
-                        </table>
-                        <div id="admin-empty-detailed" class="hidden text-center py-12 text-evergreen/60">
-                            <div class="text-4xl mb-2">📋🎄</div>
-                            <p class="font-semibold">No sushi orders submitted yet.</p>
-                            <p class="text-xs mt-1">Have family members submit their rolls, or click <strong>"Load Sample Orders"</strong> above to test sorting!</p>
-                        </div>
-                    </div>
-
-                    <!-- Summary by Roll View -->
-                    <div id="admin-summary-view" class="hidden p-4 sm:p-6 pt-2 overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[600px]">
-                            <thead>
-                                <tr class="border-b-2 border-evergreen/20 text-xs uppercase tracking-wider text-evergreen/70 bg-evergreen-dark/5">
-                                    <th class="py-3 px-3 font-bold">Roll Name</th>
-                                    <th class="py-3 px-3 font-bold">Category</th>
-                                    <th class="py-3 px-3 font-bold text-center">Total Qty</th>
-                                    <th class="py-3 px-3 font-bold">Requested By</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-summary-body" class="divide-y divide-evergreen/10 text-sm"></tbody>
-                        </table>
-                        <div id="admin-empty-summary" class="hidden text-center py-12 text-evergreen/60">
-                            <p class="font-semibold">No totals to display yet.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Footer -->
-        <footer class="w-full text-center py-4 px-4 text-[11px] text-parchment/50 border-t border-gold/10 mt-auto">
-            Neushixmas.neuendorff.com &bull; Inspired by <a href="https://www.waynenorisushi.com/menu" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">Nori Sushi (Wayne, NJ)</a> &bull; Frohe Weihnachten!
-        </footer>
-    </div>
-
-    <!-- Custom Admin PIN Modal -->
-    <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-parchment text-evergreen-dark rounded-3xl max-w-sm w-full p-6 border-2 border-gold shadow-2xl">
-            <div class="text-center mb-4">
-                <div class="text-3xl mb-1">👑</div>
-                <h3 class="font-serif font-bold text-xl text-evergreen">Host / Admin Access</h3>
-                <p class="text-xs text-evergreen/70 mt-1">Enter the family PIN to view the sortable order sheet.</p>
-            </div>
-            <input id="admin-pin-input" type="password" placeholder="Enter PIN (neushi2026)"
-                   onkeydown="if(event.key==='Enter') verifyAdminPin()"
-                   class="w-full px-4 py-3 rounded-xl bg-white border-2 border-evergreen/20 text-sm focus:outline-none focus:border-cranberry mb-2">
-            <p id="admin-pin-error" class="hidden text-xs font-semibold text-cranberry mb-3"></p>
-            <div class="flex gap-2 mt-3">
-                <button onclick="closeAdminModal()"
-                        class="flex-1 py-2.5 rounded-xl bg-evergreen/10 hover:bg-evergreen/20 text-evergreen font-bold text-sm transition">
-                    Cancel
-                </button>
-                <button onclick="verifyAdminPin()"
-                        class="flex-1 py-2.5 rounded-xl bg-cranberry hover:bg-cranberry-light text-parchment font-bold text-sm transition">
-                    Unlock Sheet
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Clear All Confirmation Modal -->
-    <div id="clear-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-parchment text-evergreen-dark rounded-3xl max-w-sm w-full p-6 border-2 border-cranberry shadow-2xl text-center">
-            <div class="text-3xl mb-2">⚠️</div>
-            <h3 class="font-serif font-bold text-xl text-cranberry">Clear All Orders?</h3>
-            <p class="text-xs text-evergreen/75 mt-1 mb-5">This will remove every family member's sushi request from the sheet.</p>
-            <div class="flex gap-2">
-                <button onclick="document.getElementById('clear-modal').classList.add('hidden')"
-                        class="flex-1 py-2.5 rounded-xl bg-evergreen/10 hover:bg-evergreen/20 text-evergreen font-bold text-sm transition">
-                    Cancel
-                </button>
-                <button onclick="executeClearAll()"
-                        class="flex-1 py-2.5 rounded-xl bg-cranberry hover:bg-cranberry-light text-parchment font-bold text-sm transition">
-                    Yes, Clear All
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // ============================================================
-        // 1. CONFIGURATION & NORI SUSHI ROLL DECK (18 Rolls)
-        // ============================================================
-        const FAMILY_PIN = 'neushi2026';
-
-        const SUSHI_ROLLS = [
-            { id: 'california', name: 'California Roll', category: 'Classic Rolls', ingredients: 'Crab stick (kani), ripe avocado, crisp cucumber, toasted sesame seeds.', spicy: false, raw: false, emoji: '🦀', color: 'from-amber-600 to-evergreen' },
-            { id: 'spicy-tuna', name: 'Spicy Tuna Roll', category: 'Classic Rolls', ingredients: 'Chopped fresh tuna tossed in spicy mayo, crunchy tempura flakes, scallion.', spicy: true, raw: true, emoji: '🌶️', color: 'from-cranberry to-rose-900' },
-            { id: 'spicy-salmon', name: 'Spicy Salmon Roll', category: 'Classic Rolls', ingredients: 'Fresh Atlantic salmon, spicy mayo, crunchy cucumber, subtle chili finish.', spicy: true, raw: true, emoji: '🐟', color: 'from-orange-700 to-cranberry' },
-            { id: 'dragon', name: 'Dragon Roll', category: 'Specialty Rolls', ingredients: 'Grilled eel & cucumber inside, topped with thin-sliced avocado & sweet eel sauce.', spicy: false, raw: false, emoji: '🐉', color: 'from-emerald-800 to-evergreen-dark' },
-            { id: 'rainbow', name: 'Rainbow Roll', category: 'Specialty Rolls', ingredients: 'California roll inside, draped with tuna, salmon, yellowtail, white fish & avocado.', spicy: false, raw: true, emoji: '🌈', color: 'from-amber-700 via-cranberry to-emerald-900' },
-            { id: 'philadelphia', name: 'Philadelphia Roll', category: 'Classic Rolls', ingredients: 'Smoked salmon, creamy Philadelphia cream cheese, crisp cucumber.', spicy: false, raw: false, emoji: '🥯', color: 'from-rose-700 to-evergreen' },
-            { id: 'shrimp-tempura', name: 'Shrimp Tempura Roll', category: 'Cooked / Tempura', ingredients: 'Crispy golden tempura shrimp, avocado, cucumber & sweet eel sauce.', spicy: false, raw: false, emoji: '🍤', color: 'from-amber-700 to-yellow-900' },
-            { id: 'volcano', name: 'Volcano Roll', category: 'Specialty Rolls', ingredients: 'Baked spicy scallop & crab topping over a crunchy California roll with eel sauce.', spicy: true, raw: false, emoji: '🌋', color: 'from-red-800 to-orange-900' },
-            { id: 'spider', name: 'Spider Roll', category: 'Cooked / Tempura', ingredients: 'Crispy soft-shell crab, avocado, cucumber, spring mix & eel sauce.', spicy: false, raw: false, emoji: '🦀', color: 'from-slate-800 to-cranberry' },
-            { id: 'avocado-cucumber', name: 'Avocado Cucumber Roll', category: 'Veggie', ingredients: 'Fresh buttery avocado & crisp English cucumber wrapped in seasoned nori.', spicy: false, raw: false, emoji: '🥑', color: 'from-emerald-700 to-green-900' },
-            { id: 'sweet-potato', name: 'Sweet Potato Tempura Roll', category: 'Veggie', ingredients: 'Warm crispy battered sweet potato drizzled with savory-sweet eel sauce.', spicy: false, raw: false, emoji: '🍠', color: 'from-orange-700 to-amber-900' },
-            { id: 'salmon-avocado', name: 'Salmon Avocado Roll', category: 'Classic Rolls', ingredients: 'Silky fresh salmon paired with creamy avocado and sushi rice.', spicy: false, raw: true, emoji: '🍣', color: 'from-orange-600 to-evergreen' },
-            { id: 'tuna-roll', name: 'Tuna Roll (Tekka Maki)', category: 'Classic Rolls', ingredients: 'Simple, pure ruby-red yellowfin tuna rolled in crisp nori.', spicy: false, raw: true, emoji: '🍣', color: 'from-cranberry to-evergreen-dark' },
-            { id: 'yellowtail-scallion', name: 'Yellowtail Scallion Roll', category: 'Classic Rolls', ingredients: 'Buttery hamachi (yellowtail) with bright chopped green scallions.', spicy: false, raw: true, emoji: '🌿', color: 'from-teal-800 to-evergreen-dark' },
-            { id: 'alaska', name: 'Alaska Roll', category: 'Classic Rolls', ingredients: 'Fresh salmon, creamy avocado & crisp cucumber for a cool, clean bite.', spicy: false, raw: true, emoji: '❄️', color: 'from-sky-800 to-evergreen-dark' },
-            { id: 'dynamite', name: 'Dynamite Roll', category: 'Specialty Rolls', ingredients: 'Tempura shrimp & avocado topped with spicy tuna, tobiko & crunchy flakes.', spicy: true, raw: true, emoji: '💥', color: 'from-red-900 to-amber-800' },
-            { id: 'crunchy-spicy-crab', name: 'Crunchy Spicy Crab Roll', category: 'Cooked / Tempura', ingredients: 'Shredded crab stick mixed with spicy mayo and golden panko tempura crunch.', spicy: true, raw: false, emoji: '🔥', color: 'from-amber-800 to-cranberry' },
-            { id: 'nori-special', name: 'Nori Special Roll', category: 'Specialty Rolls', ingredients: 'Chef’s signature roll with tuna, salmon, yellowtail, avocado & house holiday sauce.', spicy: false, raw: true, emoji: '⭐', color: 'from-evergreen via-emerald-900 to-gold/80' }
-        ];
-
-        // ============================================================
-        // 2. APP STATE
-        // ============================================================
-        let state = {
-            currentUser: '',
-            pinUnlocked: false,
-            currentIndex: 0,
-            history: [], // { index, roll, decision: 'left'|'right' }
-            likedRolls: [], // { roll, qty }
-            orders: [], // Array of flattened submissions or order objects
-            adminTab: 'detailed',
-            sortKey: 'timestamp',
-            sortDir: 'desc'
-        };
-
-        // Load initial orders from safe in-memory/localStorage helper
-        function loadOrders() {
-            try {
-                const raw = localStorage.getItem('neushixmas_orders_v1');
-                if (raw) {
-                    state.orders = JSON.parse(raw);
-                }
-            } catch (e) {
-                console.warn('Could not read saved orders:', e);
-            }
-        }
-
-        function saveOrders() {
-            try {
-                localStorage.setItem('neushixmas_orders_v1', JSON.stringify(state.orders));
-            } catch (e) {
-                console.warn('Could not persist orders:', e);
-            }
-        }
-
-        // ============================================================
-        // 3. FESTIVE SNOWFLAKES & TOASTS
-        // ============================================================
-        function createSnowflakes() {
-            const container = document.getElementById('snow-container');
-            const flakes = ['❄', '❅', '•', '✧'];
-            for (let i = 0; i < 22; i++) {
-                const el = document.createElement('div');
-                el.className = 'snowflake';
-                el.textContent = flakes[i % flakes.length];
-                el.style.left = Math.random() * 100 + 'vw';
-                el.style.fontSize = (0.7 + Math.random() * 0.9) + 'rem';
-                el.style.animationDuration = (9 + Math.random() * 11) + 's';
-                el.style.animationDelay = (-Math.random() * 15) + 's';
-                container.appendChild(el);
-            }
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const bg = type === 'error' ? 'bg-cranberry text-parchment border-gold/60' :
-                       type === 'success' ? 'bg-evergreen-dark text-gold-light border-gold' :
-                       'bg-parchment text-evergreen-dark border-gold';
-            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold transform transition-all duration-300 translate-x-4 opacity-0 ${bg}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-x-4', 'opacity-0');
-            });
-            setTimeout(() => {
-                toast.classList.add('translate-x-4', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // ============================================================
-        // 4. NAVIGATION
-        // ============================================================
-        function navigateTo(viewId) {
-            const views = ['entry', 'swipe', 'review', 'confirm', 'admin'];
-            views.forEach(v => {
-                const el = document.getElementById(`view-${v}`);
-                if (el) el.classList.toggle('hidden', v !== viewId);
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            if (viewId === 'swipe') {
-                document.getElementById('swipe-user-name').textContent = state.currentUser || 'Guest';
-                renderCardStack();
-            } else if (viewId === 'review') {
-                document.getElementById('review-user-name').textContent = state.currentUser || 'Guest';
-                renderReviewScreen();
-            } else if (viewId === 'admin') {
-                renderAdminSheet();
-            }
-        }
-
-        // ============================================================
-        // 5. ENTRY & PIN GATE
-        // ============================================================
-        function togglePinVisibility() {
-            const input = document.getElementById('family-pin');
-            const eye = document.getElementById('pin-eye');
-            if (input.type === 'password') {
-                input.type = 'text';
-                eye.textContent = '🙈';
-            } else {
-                input.type = 'password';
-                eye.textContent = '👁️';
-            }
-        }
-
-        document.getElementById('entry-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nameInput = document.getElementById('user-name');
-            const pinInput = document.getElementById('family-pin');
-            const errorEl = document.getElementById('entry-error');
-
-            const name = nameInput.value.trim();
-            const pin = pinInput.value.trim().toLowerCase();
-
-            if (!name) {
-                errorEl.textContent = 'Bitte! Please enter your name so we know whose sushi it is.';
-                errorEl.classList.remove('hidden');
-                nameInput.focus();
-                return;
-            }
-
-            if (pin !== FAMILY_PIN) {
-                errorEl.textContent = 'Oops! Wrong family PIN. Hint: Ask the host for the Neushi 2026 code!';
-                errorEl.classList.remove('hidden');
-                pinInput.focus();
-                return;
-            }
-
-            errorEl.classList.add('hidden');
-            state.currentUser = name;
-            state.pinUnlocked = true;
-            state.currentIndex = 0;
-            state.history = [];
-            state.likedRolls = [];
-            showToast(`Willkommen, ${name}! Frohe Weihnachten 🎄`, 'success');
-            navigateTo('swipe');
-        });
-
-        function openAdminGate() {
-            if (state.pinUnlocked) {
-                navigateTo('admin');
-                return;
-            }
-            document.getElementById('admin-pin-input').value = '';
-            document.getElementById('admin-pin-error').classList.add('hidden');
-            document.getElementById('admin-pin-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-        }
-
-        function closeAdminModal() {
-            document.getElementById('admin-pin-modal').classList.add('hidden');
-        }
-
-        function verifyAdminPin() {
-            const val = document.getElementById('admin-pin-input').value.trim().toLowerCase();
-            const err = document.getElementById('admin-pin-error');
-            if (val === FAMILY_PIN) {
-                state.pinUnlocked = true;
-                closeAdminModal();
-                showToast('Admin Sheet Unlocked 👑', 'success');
-                navigateTo('admin');
-            } else {
-                err.textContent = 'Incorrect PIN. Please try again.';
-                err.classList.remove('hidden');
-            }
-        }
-
-        // ============================================================
-        // 6. TINDER-STYLE SWIPE DECK
-        // ============================================================
-        function updateSwipeUI() {
-            const total = SUSHI_ROLLS.length;
-            const currentDisplay = Math.min(state.currentIndex + 1, total);
-            const pct = Math.min(100, (state.currentIndex / total) * 100);
-
-            document.getElementById('swipe-progress-text').textContent =
-                state.currentIndex >= total ? `All ${total} rolls viewed!` : `Roll ${currentDisplay} of ${total}`;
-            document.getElementById('swipe-progress-bar').style.width = `${pct}%`;
-            document.getElementById('liked-badge').textContent = state.likedRolls.length;
-            document.getElementById('btn-undo').disabled = state.history.length === 0;
-        }
-
-        function renderCardStack() {
-            const stack = document.getElementById('card-stack');
-            stack.innerHTML = '';
-            updateSwipeUI();
-
-            if (state.currentIndex >= SUSHI_ROLLS.length) {
-                stack.innerHTML = `
-                    <div class="w-full h-full bg-parchment text-evergreen-dark rounded-3xl border-2 border-gold shadow-2xl flex flex-col items-center justify-center p-7 text-center">
-                        <div class="text-5xl mb-3">🎉🍣🎄</div>
-                        <h3 class="font-serif font-bold text-2xl text-evergreen">You've seen all rolls!</h3>
-                        <p class="text-sm text-evergreen/75 mt-2 mb-6">
-                            You selected <strong class="text-cranberry">${state.likedRolls.length}</strong> roll${state.likedRolls.length === 1 ? '' : 's'}. Ready to review and submit?
-                        </p>
-                        <button onclick="goToReview()"
-                                class="w-full py-3.5 rounded-xl bg-cranberry hover:bg-cranberry-light text-parchment font-bold text-base shadow-lg transition">
-                            Review &amp; Submit Order &rarr;
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            // Render top 3 cards in stack (bottom to top)
-            const slice = SUSHI_ROLLS.slice(state.currentIndex, state.currentIndex + 3).reverse();
-            slice.forEach((roll, idxFromBack) => {
-                const isTop = idxFromBack === slice.length - 1;
-                const offset = (slice.length - 1 - idxFromBack);
-                const card = document.createElement('div');
-                card.className = 'swipe-card bg-parchment text-evergreen-dark rounded-3xl border-2 border-gold/70 shadow-2xl overflow-hidden flex flex-col';
-                card.style.zIndex = 10 + idxFromBack;
-                if (!isTop) {
-                    card.style.transform = `translateY(${offset * 10}px) scale(${1 - offset * 0.04})`;
-                    card.style.opacity = `${1 - offset * 0.18}`;
-                }
-
-                card.innerHTML = `
-                    <!-- Visual Card Header -->
-                    <div class="relative h-48 bg-gradient-to-br ${roll.color} flex flex-col items-center justify-center text-parchment p-5">
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/30 backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider border border-white/20">
-                            ${roll.category}
-                        </span>
-                        <div class="absolute top-3 right-3 flex gap-1.5">
-                            ${roll.spicy ? `<span class="px-2 py-0.5 rounded-full bg-red-600/90 text-white text-[10px] font-bold">🌶 Spicy</span>` : ''}
-                            <span class="px-2 py-0.5 rounded-full ${roll.raw ? 'bg-evergreen-dark/80 text-gold-light' : 'bg-amber-600/90 text-white'} text-[10px] font-bold">
-                                ${roll.raw ? 'Raw' : 'Cooked'}
-                            </span>
-                        </div>
-                        <div class="text-7xl drop-shadow-lg select-none">${roll.emoji}</div>
-
-                        <!-- Swipe Stamp Overlays -->
-                        <div class="stamp-ja absolute inset-0 bg-emerald-900/45 flex items-center justify-center">
-                            <span class="border-4 border-emerald-300 text-emerald-200 font-serif font-extrabold text-4xl px-5 py-2 rounded-2xl -rotate-12 tracking-wider shadow-lg">
-                                JA! ❤
-                            </span>
-                        </div>
-                        <div class="stamp-nein absolute inset-0 bg-cranberry/55 flex items-center justify-center">
-                            <span class="border-4 border-red-200 text-red-100 font-serif font-extrabold text-4xl px-5 py-2 rounded-2xl rotate-12 tracking-wider shadow-lg">
-                                NEIN! ✖
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="flex-1 p-5 sm:p-6 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif font-bold text-2xl text-evergreen leading-tight">${roll.name}</h3>
-                            <p class="text-sm text-evergreen/80 mt-2.5 leading-relaxed">${roll.ingredients}</p>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-evergreen/10 text-xs text-evergreen/60">
-                            <span>Nori Sushi • Wayne, NJ</span>
-                            <a href="https://www.waynenorisushi.com/menu" target="_blank" rel="noopener noreferrer"
-                               class="underline hover:text-cranberry font-medium" onclick="event.stopPropagation()">
-                                Menu Details ↗
-                            </a>
-                        </div>
-                    </div>
-                `;
-
-                if (isTop) {
-                    attachDragListeners(card);
-                }
-                stack.appendChild(card);
-            });
-        }
-
-        function attachDragListeners(card) {
-            let startX = 0, currentX = 0, isDragging = false;
-            const stampJa = card.querySelector('.stamp-ja');
-            const stampNein = card.querySelector('.stamp-nein');
-
-            const onStart = (clientX) => {
-                isDragging = true;
-                startX = clientX;
-                currentX = 0;
-                card.classList.add('dragging');
-            };
-
-            const onMove = (clientX) => {
-                if (!isDragging) return;
-                currentX = clientX - startX;
-                const rotate = currentX * 0.06;
-                card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
-
-                const intensity = Math.min(1, Math.abs(currentX) / 110);
-                if (currentX > 0) {
-                    stampJa.style.opacity = intensity;
-                    stampNein.style.opacity = 0;
-                } else {
-                    stampNein.style.opacity = intensity;
-                    stampJa.style.opacity = 0;
-                }
-            };
-
-            const onEnd = () => {
-                if (!isDragging) return;
-                isDragging = false;
-                card.classList.remove('dragging');
-
-                if (currentX > 95) {
-                    completeSwipe(card, 'right');
-                } else if (currentX < -95) {
-                    completeSwipe(card, 'left');
-                } else {
-                    // Spring back
-                    card.style.transform = '';
-                    stampJa.style.opacity = 0;
-                    stampNein.style.opacity = 0;
-                }
-            };
-
-            // Mouse events
-            card.addEventListener('mousedown', e => onStart(e.clientX));
-            window.addEventListener('mousemove', e => { if (isDragging) onMove(e.clientX); });
-            window.addEventListener('mouseup', () => { if (isDragging) onEnd(); });
-
-            // Touch events
-            card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
-            card.addEventListener('touchmove', e => {
-                if (isDragging) onMove(e.touches[0].clientX);
-            }, { passive: true });
-            card.addEventListener('touchend', onEnd);
-        }
-
-        function triggerSwipe(direction) {
-            if (state.currentIndex >= SUSHI_ROLLS.length) return;
-            const stack = document.getElementById('card-stack');
-            const topCard = stack.lastElementChild;
-            if (!topCard) return;
-
-            const stamp = topCard.querySelector(direction === 'right' ? '.stamp-ja' : '.stamp-nein');
-            if (stamp) stamp.style.opacity = 1;
-            completeSwipe(topCard, direction);
-        }
-
-        function completeSwipe(card, direction) {
-            const roll = SUSHI_ROLLS[state.currentIndex];
-            const exitX = direction === 'right' ? window.innerWidth * 0.9 : -window.innerWidth * 0.9;
-            card.style.transform = `translateX(${exitX}px) rotate(${direction === 'right' ? 22 : -22}deg)`;
-            card.style.opacity = '0';
-
-            state.history.push({ index: state.currentIndex, roll, decision: direction });
-            if (direction === 'right') {
-                const existing = state.likedRolls.find(item => item.roll.id === roll.id);
-                if (existing) {
-                    existing.qty += 1;
-                } else {
-                    state.likedRolls.push({ roll, qty: 1 });
-                }
-                showToast(`JA! Added ${roll.name}`, 'success');
-            }
-
-            state.currentIndex += 1;
-            setTimeout(() => {
-                renderCardStack();
-            }, 220);
-        }
-
-        function undoLastSwipe() {
-            if (state.history.length === 0) return;
-            const last = state.history.pop();
-            state.currentIndex = last.index;
-            if (last.decision === 'right') {
-                const idx = state.likedRolls.findIndex(item => item.roll.id === last.roll.id);
-                if (idx > -1) state.likedRolls.splice(idx, 1);
-            }
-            renderCardStack();
-        }
-
-        function goToReview() {
-            navigateTo('review');
-        }
-
-        // ============================================================
-        // 7. REVIEW & SUBMIT SCREEN
-        // ============================================================
-        function renderReviewScreen() {
-            const listEl = document.getElementById('review-list');
-            const emptyEl = document.getElementById('review-empty');
-            const actionsEl = document.getElementById('review-actions');
-            const totalEl = document.getElementById('review-total-qty');
-
-            listEl.innerHTML = '';
-
-            if (state.likedRolls.length === 0) {
-                emptyEl.classList.remove('hidden');
-                actionsEl.classList.add('hidden');
-                totalEl.textContent = '0';
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            actionsEl.classList.remove('hidden');
-
-            let totalQty = 0;
-            state.likedRolls.forEach((item, idx) => {
-                totalQty += item.qty;
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-evergreen/15 shadow-sm';
-                row.innerHTML = `
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="text-2xl flex-shrink-0">${item.roll.emoji}</div>
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-evergreen truncate">${item.roll.name}</div>
-                            <div class="text-[11px] text-evergreen/60">${item.roll.category}</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 flex-shrink-0">
-                        <button onclick="changeRollQty(${idx}, -1)" class="w-8 h-8 rounded-lg bg-parchment-dark hover:bg-cranberry hover:text-parchment font-bold text-sm transition">−</button>
-                        <span class="w-6 text-center font-bold text-sm">${item.qty}</span>
-                        <button onclick="changeRollQty(${idx}, 1)" class="w-8 h-8 rounded-lg bg-parchment-dark hover:bg-evergreen hover:text-gold font-bold text-sm transition">+</button>
-                        <button onclick="removeLikedRoll(${idx})" aria-label="Remove roll" class="ml-1 text-evergreen/40 hover:text-cranberry text-sm p-1">✖</button>
-                    </div>
-                `;
-                listEl.appendChild(row);
-            });
-
-            totalEl.textContent = totalQty;
-        }
-
-        function changeRollQty(index, delta) {
-            const item = state.likedRolls[index];
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) {
-                state.likedRolls.splice(index, 1);
-            }
-            renderReviewScreen();
-        }
-
-        function removeLikedRoll(index) {
-            state.likedRolls.splice(index, 1);
-            renderReviewScreen();
-        }
-
-        function submitOrder() {
-            if (state.likedRolls.length === 0) return;
-            const note = document.getElementById('order-note').value.trim();
-            const now = new Date();
-
-            state.likedRolls.forEach(item => {
-                state.orders.push({
-                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                    person: state.currentUser,
-                    rollId: item.roll.id,
-                    rollName: item.roll.name,
-                    category: item.roll.category,
-                    qty: item.qty,
-                    note: note,
-                    timestamp: now.toISOString(),
-                    displayTime: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                });
-            });
-
-            saveOrders();
-
-            // Populate Confirmation Screen
-            document.getElementById('confirm-user-name').textContent = state.currentUser;
-            const summaryEl = document.getElementById('confirm-summary');
-            summaryEl.innerHTML = state.likedRolls.map(i =>
-                `<div class="flex justify-between"><span>${i.roll.emoji} ${i.roll.name}</span><strong>&times;${i.qty}</strong></div>`
-            ).join('') + (note ? `<div class="pt-2 mt-2 border-t border-evergreen/10 text-xs italic text-evergreen/70">Note: "${note}"</div>` : '');
-
-            document.getElementById('order-note').value = '';
-            showToast('Order submitted! Danke schön!', 'success');
-            navigateTo('confirm');
-        }
-
-        function startAnotherPerson() {
-            document.getElementById('user-name').value = '';
-            document.getElementById('family-pin').value = FAMILY_PIN;
-            navigateTo('entry');
-        }
-
-        // ============================================================
-        // 8. HOST / ADMIN SORTABLE SHEET
-        // ============================================================
-        function setAdminTab(tab) {
-            state.adminTab = tab;
-            const btnDet = document.getElementById('tab-detailed');
-            const btnSum = document.getElementById('tab-summary');
-            const viewDet = document.getElementById('admin-detailed-view');
-            const viewSum = document.getElementById('admin-summary-view');
-
-            if (tab === 'detailed') {
-                btnDet.className = 'px-4 py-2 rounded-lg text-xs font-bold transition bg-evergreen text-gold shadow';
-                btnSum.className = 'px-4 py-2 rounded-lg text-xs font-bold transition text-evergreen hover:bg-white/60';
-                viewDet.classList.remove('hidden');
-                viewSum.classList.add('hidden');
-            } else {
-                btnSum.className = 'px-4 py-2 rounded-lg text-xs font-bold transition bg-evergreen text-gold shadow';
-                btnDet.className = 'px-4 py-2 rounded-lg text-xs font-bold transition text-evergreen hover:bg-white/60';
-                viewSum.classList.remove('hidden');
-                viewDet.classList.add('hidden');
-            }
-            renderAdminSheet();
-        }
-
-        function sortAdminBy(key) {
-            if (state.sortKey === key) {
-                state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
-            } else {
-                state.sortKey = key;
-                state.sortDir = key === 'timestamp' || key === 'qty' ? 'desc' : 'asc';
-            }
-            renderAdminSheet();
-        }
-
-        function renderAdminSheet() {
-            const search = (document.getElementById('admin-search').value || '').toLowerCase().trim();
-
-            // Update KPIs from ALL orders
-            const peopleSet = new Set(state.orders.map(o => o.person.toLowerCase()));
-            const totalRolls = state.orders.reduce((sum, o) => sum + Number(o.qty || 0), 0);
-            const uniqueRollsSet = new Set(state.orders.map(o => o.rollName));
-
-            document.getElementById('stat-people').textContent = peopleSet.size;
-            document.getElementById('stat-rolls').textContent = totalRolls;
-            document.getElementById('stat-unique').textContent = uniqueRollsSet.size;
-
-            // Update sort arrows
-            ['person', 'rollName', 'category', 'qty', 'timestamp'].forEach(k => {
-                const icon = document.getElementById(`sort-icon-${k}`);
-                if (!icon) return;
-                icon.textContent = state.sortKey === k ? (state.sortDir === 'asc' ? '↑' : '↓') : '↕';
-            });
-
-            // Filter
-            const filtered = state.orders.filter(o => {
-                if (!search) return true;
-                return (
-                    o.person.toLowerCase().includes(search) ||
-                    o.rollName.toLowerCase().includes(search) ||
-                    o.category.toLowerCase().includes(search) ||
-                    (o.note || '').toLowerCase().includes(search)
-                );
-            });
-
-            // Sort
-            filtered.sort((a, b) => {
-                let va = a[state.sortKey];
-                let vb = b[state.sortKey];
-                if (state.sortKey === 'qty') {
-                    return state.sortDir === 'asc' ? va - vb : vb - va;
-                }
-                va = String(va || '').toLowerCase();
-                vb = String(vb || '').toLowerCase();
-                if (va < vb) return state.sortDir === 'asc' ? -1 : 1;
-                if (va > vb) return state.sortDir === 'asc' ? 1 : -1;
-                return 0;
-            });
-
-            // Render Detailed Body
-            const detBody = document.getElementById('admin-detailed-body');
-            const emptyDet = document.getElementById('admin-empty-detailed');
-            detBody.innerHTML = '';
-
-            if (filtered.length === 0) {
-                emptyDet.classList.remove('hidden');
-            } else {
-                emptyDet.classList.add('hidden');
-                filtered.forEach(o => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-gold/10 transition';
-                    tr.innerHTML = `
-                        <td class="py-3 px-3 font-bold text-evergreen">${escapeHtml(o.person)}</td>
-                        <td class="py-3 px-3 font-semibold text-cranberry">${escapeHtml(o.rollName)}</td>
-                        <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-evergreen/10 text-evergreen text-xs font-medium">${escapeHtml(o.category)}</span></td>
-                        <td class="py-3 px-3 text-center font-extrabold text-evergreen">${o.qty}</td>
-                        <td class="py-3 px-3 text-xs text-evergreen/75 italic max-w-[200px] truncate">${escapeHtml(o.note || '—')}</td>
-                        <td class="py-3 px-3 text-right text-xs text-evergreen/60">${escapeHtml(o.displayTime || '')}</td>
-                    `;
-                    detBody.appendChild(tr);
-                });
-            }
-
-            // Aggregate Summary by Roll
-            const summaryMap = {};
-            filtered.forEach(o => {
-                if (!summaryMap[o.rollName]) {
-                    summaryMap[o.rollName] = { rollName: o.rollName, category: o.category, qty: 0, people: [] };
-                }
-                summaryMap[o.rollName].qty += Number(o.qty || 0);
-                summaryMap[o.rollName].people.push(`${o.person}${o.qty > 1 ? ` (${o.qty})` : ''}`);
-            });
-
-            const summaryArr = Object.values(summaryMap).sort((a, b) => b.qty - a.qty);
-            const sumBody = document.getElementById('admin-summary-body');
-            const emptySum = document.getElementById('admin-empty-summary');
-            sumBody.innerHTML = '';
-
-            if (summaryArr.length === 0) {
-                emptySum.classList.remove('hidden');
-            } else {
-                emptySum.classList.add('hidden');
-                summaryArr.forEach(s => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-gold/10 transition';
-                    tr.innerHTML = `
-                        <td class="py-3 px-3 font-bold text-evergreen">${escapeHtml(s.rollName)}</td>
-                        <td class="py-3 px-3 text-xs text-evergreen/70">${escapeHtml(s.category)}</td>
-                        <td class="py-3 px-3 text-center">
-                            <span class="inline-flex items-center justify-center min-w-[2rem] px-2.5 py-0.5 rounded-full bg-cranberry text-parchment font-extrabold text-sm">${s.qty}</span>
-                        </td>
-                        <td class="py-3 px-3 text-xs text-evergreen/85">${s.people.map(escapeHtml).join(', ')}</td>
-                    `;
-                    sumBody.appendChild(tr);
-                });
-            }
-        }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
-
-        function loadDemoData() {
-            const now = new Date();
-            const samples = [
-                { person: 'Oma Helga', rollName: 'California Roll', category: 'Classic Rolls', qty: 1, note: 'Extra ginger please!' },
-                { person: 'Oma Helga', rollName: 'Sweet Potato Tempura Roll', category: 'Veggie', qty: 1, note: '' },
-                { person: 'Max', rollName: 'Spicy Tuna Roll', category: 'Classic Rolls', qty: 2, note: 'Extra spicy mayo' },
-                { person: 'Max', rollName: 'Dragon Roll', category: 'Specialty Rolls', qty: 1, note: '' },
-                { person: 'Sarah', rollName: 'Salmon Avocado Roll', category: 'Classic Rolls', qty: 1, note: 'Gluten-free soy sauce' },
-                { person: 'Sarah', rollName: 'Rainbow Roll', category: 'Specialty Rolls', qty: 1, note: '' },
-                { person: 'Lukas', rollName: 'Shrimp Tempura Roll', category: 'Cooked / Tempura', qty: 2, note: 'No sesame seeds' },
-                { person: 'Lukas', rollName: 'California Roll', category: 'Classic Rolls', qty: 1, note: '' }
-            ];
-            samples.forEach((s, i) => {
-                state.orders.push({
-                    id: `demo-${Date.now()}-${i}`,
-                    ...s,
-                    timestamp: new Date(now.getTime() - i * 60000).toISOString(),
-                    displayTime: new Date(now.getTime() - i * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                });
-            });
-            saveOrders();
-            renderAdminSheet();
-            showToast('Loaded sample family orders! ✨', 'success');
-        }
-
-        function confirmClearAll() {
-            document.getElementById('clear-modal').classList.remove('hidden');
-        }
-
-        function executeClearAll() {
-            state.orders = [];
-            saveOrders();
-            document.getElementById('clear-modal').classList.add('hidden');
-            renderAdminSheet();
-            showToast('All orders cleared.', 'info');
-        }
-
-        function exportToCSV() {
-            if (state.orders.length === 0) {
-                showToast('No orders to export yet!', 'error');
-                return;
-            }
-            const headers = ['Person', 'Roll', 'Category', 'Qty', 'Notes', 'Submitted Time'];
-            const rows = state.orders.map(o => [
-                `"${String(o.person).replace(/"/g, '""')}"`,
-                `"${String(o.rollName).replace(/"/g, '""')}"`,
-                `"${String(o.category).replace(/"/g, '""')}"`,
-                o.qty,
-                `"${String(o.note || '').replace(/"/g, '""')}"`,
-                `"${String(o.displayTime || '').replace(/"/g, '""')}"`
-            ].join(','));
-
-            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement('a');
-            link.setAttribute('href', encodedUri);
-            link.setAttribute('download', 'neushixmas_sushi_orders.csv');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('CSV exported! 📥', 'success');
-        }
-
-        // ============================================================
-        // 9. INIT
-        // ============================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            createSnowflakes();
-            loadOrders();
-            navigateTo('entry');
-        });
-    </script>
-</body>
-</html>
+                        <span class="text-2xl leading-none group-
